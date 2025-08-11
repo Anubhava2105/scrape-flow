@@ -8,6 +8,7 @@ import {
   BreadcrumbList,
   BreadcrumbSeparator,
 } from "./ui/breadcrumb";
+import { MobileSidebar } from "./Sidebar";
 
 function BreadCrumbHeader() {
   const pathname = usePathname();
@@ -17,6 +18,7 @@ function BreadCrumbHeader() {
       : pathname.split("/").filter(Boolean);
   return (
     <div className="flex items-center flex-start">
+      <MobileSidebar />
       <Breadcrumb>
         <BreadcrumbList>
           {paths.map((path, index) => (
@@ -26,7 +28,7 @@ function BreadCrumbHeader() {
                   className="capitalize"
                   href={`/${path}`}
                 >
-                  {path === "" ? "home" : path}
+                  {path === "" ? "Home" : path}
                 </BreadcrumbLink>
               </BreadcrumbItem>
             </React.Fragment>

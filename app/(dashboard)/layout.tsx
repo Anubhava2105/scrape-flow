@@ -1,6 +1,9 @@
 import BreadCrumbHeader from "@/components/BreadCrumbHeader";
 import DesktopSidebar from "@/components/Sidebar";
+import { ModeToggle } from "@/components/ThemeModeToggle";
 import { Separator } from "@/components/ui/separator";
+import { SignedIn, UserButton } from "@clerk/nextjs";
+import { User } from "@clerk/nextjs/server";
 import React from "react";
 
 function layout({
@@ -14,6 +17,12 @@ function layout({
       <div className="flex flex-col flex-1 min-h-screen">
         <header className="flex items-center justify-between px-6 py-4 h-[50px] container">
           <BreadCrumbHeader />
+          <div className="gap-1 flex items-center">
+            <ModeToggle />
+            <SignedIn>
+              <UserButton />
+            </SignedIn>
+          </div>
         </header>
         <Separator />
         <div className="overflow-auto">

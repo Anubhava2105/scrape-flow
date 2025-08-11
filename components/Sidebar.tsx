@@ -3,32 +3,39 @@ import {
   CoinsIcon,
   HomeIcon,
   Layers2Icon,
+  MenuIcon,
   ShieldCheckIcon,
 } from "lucide-react";
 import React from "react";
 import Logo from "./Logo";
 import Link from "next/link";
-import { buttonVariants } from "./ui/button";
+import { Button, buttonVariants } from "./ui/button";
 import { usePathname } from "next/navigation";
+import {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+} from "./ui/sheet";
+import { setDefaultOptions } from "date-fns";
 
 const routes = [
   {
-    href: "",
+    href: "/",
     label: "Home",
     icon: HomeIcon,
   },
   {
-    href: "workflows",
+    href: "/workflows",
     label: "Workflows",
     icon: Layers2Icon,
   },
   {
-    href: "credentials",
+    href: "/credentials",
     label: "Credentials",
     icon: ShieldCheckIcon,
   },
   {
-    href: "billing",
+    href: "/billing",
     label: "Billing",
     icon: CoinsIcon,
   },
@@ -37,11 +44,12 @@ const routes = [
 function DesktopSidebar() {
   const pathname = usePathname();
   const activeRoute =
-    routes.find(
-      (route) =>
-        route.href.length > 0 &&
-        pathname.includes(route.href)
-    ) || routes[0];
+    routes.find((route) => {
+      if (route.href === "/") {
+        return pathname === "/";
+      }
+      return pathname.startsWith(route.href);
+    }) || routes[0];
   return (
     <div className="hidden relative md:block min-w-[280px] max-w-[280px] h-screen overflow-hidden w-full bg-primary/5 dark:bg-secondary/30 dark:text-foreground text-muted-foreground border-r-2 border-separate">
       <div className="flex items-center justify-center gap-2 border-b-[1px] border-separate p-4">
@@ -65,6 +73,55 @@ function DesktopSidebar() {
           </Link>
         ))}
       </div>
+    </div>
+  );
+}
+
+export function MobileSidebar() {
+  const [isOpen, setOpen] = React.useState(false);
+  const pathname = usePathname();
+  const activeRoute =
+    routes.find((route) => {
+      if (route.href === "/") {
+        return pathname === "/";
+      }
+      return pathname.startsWith(route.href);
+    }) || routes[0];
+  return (
+    <div className="block  border-separate md:hidden bg-background">
+      <nav className="container flex items-center justify-between px-8">
+        <Sheet open={isOpen} onOpenChange={setOpen}>
+          <SheetTrigger asChild>
+            <Button variant={"ghost"} size={"icon"}>
+              <MenuIcon />
+            </Button>
+          </SheetTrigger>
+          <SheetContent
+            className="w-[300px] sm:w-[480px] space-y-4"
+            side={"left"}
+          >
+            <Logo />
+            <div className="flex flex-col gap-1">
+              {routes.map((route) => (
+                <Link
+                  href={route.href}
+                  key={route.href}
+                  className={buttonVariants({
+                    variant:
+                      activeRoute.href === route.href
+                        ? "sidebarActiveItem"
+                        : "sidebarItem",
+                  })}
+                  onClick={() => setOpen((prev) => !prev)}
+                >
+                  <route.icon size={20} />
+                  {route.label}
+                </Link>
+              ))}
+            </div>
+          </SheetContent>
+        </Sheet>
+      </nav>
     </div>
   );
 }
